@@ -1,0 +1,7 @@
+# Local Claude settings and downloaded material are not part of the skill provider.
+.claude/settings.json
+.claude/settings.local.json
+.claude/skills/*.zip
+.claude/skills/*.exe
+__pycache__/
+*.pyc
