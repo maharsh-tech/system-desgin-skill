@@ -3,9 +3,9 @@ name: safe-delivery
 description: Ship product changes safely through staging, backward-compatible migrations, gradual rollout, monitoring and rollback. Use when planning a deployment, changing schemas or behavior, or making production releases reversible.
 ---
 
-# Lesson 4 — Delivery is part of the architecture
+# Delivery is part of the architecture
 
-[Video lesson at 6:58](https://www.youtube.com/watch?v=v3yiCJl77U8&t=418s). A safe release changes a small blast radius, observes user outcomes and can stop without corrupting state.
+A safe release changes a small blast radius, observes user outcomes and can stop without corrupting state.
 
 1. Identify what changes: app, database schema/data, API contract, background job, config, mobile client or third-party service. Check existing release and rollback mechanism, production metrics and on-call owner before suggesting a new pipeline.
 2. Exercise a representative workflow in tests and staging. For schema changes while old and new versions coexist, expand first (add compatible schema), deploy code tolerant of both shapes, migrate/backfill safely, then contract only after old consumers are gone. A code rollback cannot automatically undo destructive writes or migrations.

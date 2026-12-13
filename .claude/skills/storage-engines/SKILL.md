@@ -3,9 +3,9 @@ name: storage-engines
 description: Diagnose read/write amplification and durability in B-tree- or LSM-based storage with WAL and compaction behavior. Use when evaluating an engine, debugging write stalls or promising crash-safe storage.
 ---
 
-# Lesson 9 — Understand the engine before tuning storage
+# Understand the engine before tuning storage
 
-[Video lesson at 13:09](https://www.youtube.com/watch?v=v3yiCJl77U8&t=789s). LSM and B-tree are not alternative names for WAL: both kinds of systems can log writes; exact guarantees depend on settings and acknowledgment semantics.
+LSM and B-tree are not alternative names for WAL: both kinds of systems can log writes; exact guarantees depend on settings and acknowledgment semantics.
 
 1. Identify the actual database/engine and version, access pattern (random point lookup, range scan, sustained inserts/updates, deletes), record size and growth. Check what “durable after success” means for process crash versus machine/power failure and replicas.
 2. For a B-tree-based index, consider ordered lookup, page writes and maintenance; for an LSM-based store, consider buffered writes, sorted files, compaction, read/space amplification and stalls. Avoid a blanket “LSM is faster for writes” claim without representative measurements.

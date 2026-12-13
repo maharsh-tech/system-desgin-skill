@@ -3,9 +3,9 @@ name: data-model-choice
 description: Select relational, document or other data models from actual access patterns, consistency needs and ownership boundaries. Use when starting a schema, changing database, or deciding whether SQL or NoSQL fits a production feature.
 ---
 
-# Lesson 6 — Choose a data model before a database brand
+# Choose a data model before a database brand
 
-[Video lesson at 9:17](https://www.youtube.com/watch?v=v3yiCJl77U8&t=557s). “SQL vs NoSQL” is not a performance or transaction guarantee; products differ.
+“SQL vs NoSQL” is not a performance or transaction guarantee; products differ.
 
 1. Inspect existing datastore and version, domain objects, sample reads/writes, relationships, expected sizes and who owns each piece of data. Ask which invariant must be enforced across records and what stale/partial data a user could tolerate.
 2. Sketch real access paths: join across independently changing entities, lookup by id, aggregate, search and update. For connected entities with constraints and complex query needs, try the existing relational database first. For objects read and updated together, a document representation may reduce joins; check document growth limits, update contention and duplicated data.

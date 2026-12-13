@@ -3,9 +3,9 @@ name: specialized-data-stores
 description: Decide whether a real product needs full-text search, time-series storage or an analytics column store rather than its primary database. Use when implementing search, metrics retention or analytical queries and assessing sync/freshness costs.
 ---
 
-# Lesson 10 — Match the database to the query, not the hype
+# Match the database to the query, not the hype
 
-[Video lesson at 14:37](https://www.youtube.com/watch?v=v3yiCJl77U8&t=877s). Try the current database's native search/aggregates first if they meet quality, latency and cost needs.
+Try the current database's native search/aggregates first if they meet quality, latency and cost needs.
 
 1. Gather real searches/queries, data size, write rate, result freshness, retention, tenancy and access controls. Separate transactional source-of-truth needs from derived search/analytics views.
 2. Search: test relevance, stemming/filtering and pagination with native full-text search before introducing a separate index. If a dedicated search system wins, define refresh lag, reindex strategy, authorization filtering and what a user sees immediately after writing; indexing success may precede search visibility.

@@ -3,9 +3,9 @@ name: query-indexes
 description: Design and verify database indexes against real slow queries and write workloads. Use when filtering, sorting or pagination is slow, or when a migration proposes adding or dropping indexes.
 ---
 
-# Lesson 8 — An index is a workload trade-off
+# An index is a workload trade-off
 
-[Video lesson at 12:02](https://www.youtube.com/watch?v=v3yiCJl77U8&t=722s). Start with the SQL and observed query plan, not an index for every column.
+Start with the SQL and observed query plan, not an index for every column.
 
 1. Inspect existing indexes, table sizes, query predicates, ordering, pagination and current latency at representative data volume. Capture an `EXPLAIN`/query plan **before** making a change. Don't run an expensive `EXPLAIN ANALYZE` on a production mutation without a safe replica or transaction plan.
 2. Identify one useful access path: equality filter, selective range, join key or sort. For composite indexes, order columns for real predicates and verify the planner's behavior; expression/partial indexes need matching query predicates. Do not assert universal “leftmost only” behavior across engines.

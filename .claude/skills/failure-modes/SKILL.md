@@ -3,9 +3,9 @@ name: failure-modes
 description: Identify and test hardware, software and human failure paths in an existing service or new feature. Use when handling flaky dependencies, incident prevention, retries, timeouts, overload or recovery requirements.
 ---
 
-# Lesson 3 — Failures are normal; make recovery testable
+# Failures are normal; make recovery testable
 
-[Video lesson at 5:51](https://www.youtube.com/watch?v=v3yiCJl77U8&t=351s). Start with the critical user journey and enumerate likely hardware, software, dependency and operator failures, including partial success and corrupted or delayed data.
+Start with the critical user journey and enumerate likely hardware, software, dependency and operator failures, including partial success and corrupted or delayed data.
 
 1. Read current error handling, SDK retry defaults, queue behavior, backups, logs, alerting and deployment history. Ask which operation must never be duplicated or lost, which fallback a user would accept, and who receives an alert.
 2. For each dependency, define timeout/deadline, what counts as transient, whether the action is safe to retry and what the caller sees. Avoid retrying permanent errors or non-idempotent side effects. Use bounded retries with backoff and jitter at **one** layer; use SDK behavior when adequate.

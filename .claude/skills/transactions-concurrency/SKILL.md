@@ -3,9 +3,9 @@ name: transactions-concurrency
 description: Protect multi-step writes and business invariants from partial failures and concurrent users. Use when implementing bookings, balances, inventory, duplicate payments or any read-then-write flow that must be correct under contention.
 ---
 
-# Lesson 7 — Correctness under concurrent writes
+# Correctness under concurrent writes
 
-[Video lesson at 10:44](https://www.youtube.com/watch?v=v3yiCJl77U8&t=644s). Atomicity alone does not prevent every race: define the invariant first, then pick constraints, isolation or locks.
+Atomicity alone does not prevent every race: define the invariant first, then pick constraints, isolation or locks.
 
 1. Read the actual schema, transaction boundaries, isolation level, write path, retries and any external side effects. State an invariant in testable form (e.g. no two confirmed bookings for the same seat; balance must not go below zero).
 2. Prefer a database constraint or one atomic conditional update where it expresses the invariant. Use a short transaction for multi-statement writes; choose row locking, optimistic version checking or serializable isolation based on the database's documented behavior and contention. Don't assume `SELECT` followed by `UPDATE` is safe without coordination.

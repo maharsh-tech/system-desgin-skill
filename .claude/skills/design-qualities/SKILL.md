@@ -3,9 +3,9 @@ name: design-qualities
 description: Balance reliability, scalability and maintainability for a real product with measurable user journeys and realistic trade-offs. Use when scoping production requirements, reviewing architecture or deciding which nonfunctional requirements to build first.
 ---
 
-# Lesson 2 — Define what “production-grade” actually means
+# Define what “production-grade” actually means
 
-[Video lesson at 3:42](https://www.youtube.com/watch?v=v3yiCJl77U8&t=222s). Optimize for the product's users and constraints, not an arbitrary checklist of distributed components.
+Optimize for the product's users and constraints, not an arbitrary checklist of distributed components.
 
 1. Inspect traffic/usage evidence, on-call/support incidents, tests, deployment path and current bottlenecks. Ask which user journey matters, what a failure costs, current demand and who operates the service; distinguish observed data from projections.
 2. **Reliability:** pick one user-visible indicator (availability, successful checkout, playback start, data correctness) and propose a target plus measurement window **with the owner**; do not fabricate 99.9% or promise zero failures. State recovery-time and data-loss tolerances when they drive backups/failover.

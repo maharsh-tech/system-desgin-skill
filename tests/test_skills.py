@@ -7,26 +7,26 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / ".claude" / "skills"
-LESSONS = {
-    "system-basics": 147,
-    "design-qualities": 222,
-    "failure-modes": 351,
-    "safe-delivery": 418,
-    "scale-on-demand": 474,
-    "data-model-choice": 557,
-    "transactions-concurrency": 644,
-    "query-indexes": 722,
-    "storage-engines": 789,
-    "specialized-data-stores": 877,
-    "service-boundaries": 925,
+TOPICS = {
+    "system-basics",
+    "design-qualities",
+    "failure-modes",
+    "safe-delivery",
+    "scale-on-demand",
+    "data-model-choice",
+    "transactions-concurrency",
+    "query-indexes",
+    "storage-engines",
+    "specialized-data-stores",
+    "service-boundaries",
 }
 
 
 class SkillProviderTest(unittest.TestCase):
-    def test_exact_curriculum_and_portable_metadata(self):
+    def test_exact_topics_and_portable_metadata(self):
         self.assertEqual(
             {path.name for path in SKILLS.iterdir()},
-            set(LESSONS) | {"project-intake"},
+            TOPICS | {"project-intake"},
         )
         for folder in SKILLS.iterdir():
             with self.subTest(skill=folder.name):
@@ -41,21 +41,17 @@ class SkillProviderTest(unittest.TestCase):
                 self.assertIn("Use when", desc[0])
                 self.assertRegex(text, r"https://[a-zA-Z0-9.-]+/")
                 self.assertRegex(text.lower(), r"\b(test|verify|verification)\b")
-                if folder.name in LESSONS:
-                    self.assertIn(
-                        f"https://www.youtube.com/watch?v=v3yiCJl77U8&t={LESSONS[folder.name]}s",
-                        text,
-                    )
+                self.assertNotRegex(text.lower(), r"youtube|youtu\.be|video lesson|# lesson ")
 
     def test_docs_cover_all_skills(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         sources = (ROOT / "docs" / "source-map.md").read_text(encoding="utf-8")
-        for name, timestamp in LESSONS.items():
+        for name in TOPICS | {"project-intake"}:
             with self.subTest(name=name):
                 self.assertIn(f".claude/skills/{name}/SKILL.md", readme)
                 self.assertIn(f"`{name}`", sources)
-                self.assertIn(f"t={timestamp}s", sources)
-        self.assertIn(".claude/skills/project-intake/SKILL.md", readme)
+        for document in (readme, sources):
+            self.assertNotRegex(document.lower(), r"youtube|youtu\.be|timestamp|video chapters|# lesson ")
 
     def test_published_files_do_not_contain_local_settings_or_archives(self):
         tracked = subprocess.run(

@@ -1,6 +1,6 @@
 # System Design Skills for Real Projects
 
-**12 portable, source-linked Agent Skills**: one practical skill for each of the [11 lessons in Eric Tech's system-design video](https://www.youtube.com/watch?v=v3yiCJl77U8), plus a project-intake skill that asks the right questions before building. They guide an AI coding assistant through the existing code, consequential product decisions, a small implementation, failure cases and evidence-based verification. They don't require an API key, runtime service or copied textbook.
+**12 portable, source-linked Agent Skills** for real projects: 11 focused system-design workflows and a project-intake skill that asks the right questions before building. They guide an AI coding assistant through the existing code, consequential product decisions, a small implementation, failure cases and evidence-based verification. They don't require an API key, runtime service or copied textbook.
 
 ## Install
 
@@ -24,20 +24,20 @@ The CLI commands download and run a third-party installer; review a skill before
 
 ## Pick a skill
 
-| Lesson | Skill | What it does |
-| --- | --- | --- |
-| Start here | [`project-intake`](.claude/skills/project-intake/SKILL.md) | Inspect a project and ask only decisions that change its design |
-| 1 · 2:27 | [`system-basics`](.claude/skills/system-basics/SKILL.md) | Trace client → API → data and trust boundaries |
-| 2 · 3:42 | [`design-qualities`](.claude/skills/design-qualities/SKILL.md) | Make reliability, scalability, maintainability measurable |
-| 3 · 5:51 | [`failure-modes`](.claude/skills/failure-modes/SKILL.md) | Identify and test failures, retries and recovery |
-| 4 · 6:58 | [`safe-delivery`](.claude/skills/safe-delivery/SKILL.md) | Release gradually with compatible migrations and rollback |
-| 5 · 7:54 | [`scale-on-demand`](.claude/skills/scale-on-demand/SKILL.md) | Measure first, then choose capacity, cache, queue or partition |
-| 6 · 9:17 | [`data-model-choice`](.claude/skills/data-model-choice/SKILL.md) | Choose SQL/document modeling from invariants and queries |
-| 7 · 10:44 | [`transactions-concurrency`](.claude/skills/transactions-concurrency/SKILL.md) | Keep concurrent writes and side effects correct |
-| 8 · 12:02 | [`query-indexes`](.claude/skills/query-indexes/SKILL.md) | Measure and add only useful indexes |
-| 9 · 13:09 | [`storage-engines`](.claude/skills/storage-engines/SKILL.md) | Inspect WAL, LSM/B-tree behavior and durability |
-| 10 · 14:37 | [`specialized-data-stores`](.claude/skills/specialized-data-stores/SKILL.md) | Decide when search, time series or analytics needs a new store |
-| 11 · 15:25 | [`service-boundaries`](.claude/skills/service-boundaries/SKILL.md) | Keep a modular monolith or extract a service safely |
+| Skill | What it does |
+| --- | --- |
+| [`project-intake`](.claude/skills/project-intake/SKILL.md) | Inspect a project and ask only decisions that change its design |
+| [`system-basics`](.claude/skills/system-basics/SKILL.md) | Trace client → API → data and trust boundaries |
+| [`design-qualities`](.claude/skills/design-qualities/SKILL.md) | Make reliability, scalability, maintainability measurable |
+| [`failure-modes`](.claude/skills/failure-modes/SKILL.md) | Identify and test failures, retries and recovery |
+| [`safe-delivery`](.claude/skills/safe-delivery/SKILL.md) | Release gradually with compatible migrations and rollback |
+| [`scale-on-demand`](.claude/skills/scale-on-demand/SKILL.md) | Measure first, then choose capacity, cache, queue or partition |
+| [`data-model-choice`](.claude/skills/data-model-choice/SKILL.md) | Choose SQL/document modeling from invariants and queries |
+| [`transactions-concurrency`](.claude/skills/transactions-concurrency/SKILL.md) | Keep concurrent writes and side effects correct |
+| [`query-indexes`](.claude/skills/query-indexes/SKILL.md) | Measure and add only useful indexes |
+| [`storage-engines`](.claude/skills/storage-engines/SKILL.md) | Inspect WAL, LSM/B-tree behavior and durability |
+| [`specialized-data-stores`](.claude/skills/specialized-data-stores/SKILL.md) | Decide when search, time series or analytics needs a new store |
+| [`service-boundaries`](.claude/skills/service-boundaries/SKILL.md) | Keep a modular monolith or extract a service safely |
 
 **Example prompts** (the skill should inspect *your* repo, not hallucinate requirements):
 
@@ -56,10 +56,10 @@ Each skill is a focused workflow, not a bundled chatbot or an automated guarante
 
 ## Source policy and validation
 
-The [source map](docs/source-map.md) ties lessons to timestamped video chapters and to first-party engineering documentation. The [*Designing Data-Intensive Applications* publisher page](https://www.oreilly.com/library/view/designing-data-intensive/9781098119058/), [Google SRE](https://sre.google/sre-book/table-of-contents/), [book-to-skill](https://github.com/virgiliojr94/book-to-skill) and the [system-design reading list](https://github.com/ajaydubey777/SystemDesignArchitecture) are **references, not material copied into this repository**. External books, transcripts, PDFs, archives and projects retain their own copyright and terms.
+The [reading guide](docs/source-map.md) maps each skill to primary engineering documentation. [*Designing Data-Intensive Applications*](https://www.oreilly.com/library/view/designing-data-intensive/9781098119058/), [Google SRE](https://sre.google/sre-book/table-of-contents/), [book-to-skill](https://github.com/virgiliojr94/book-to-skill) and the [system-design reading list](https://github.com/ajaydubey777/SystemDesignArchitecture) are **references, not material copied into this repository**. External books, PDFs, archives and projects retain their own copyright and terms.
 
 ```sh
 python -I -m unittest discover -s tests -v
 ```
 
-The tests check skill structure, curriculum coverage, references and distribution safety; they cannot prove an LLM's answer or a real product will be correct. Test your own app and its actual failure cases. Contributions should include a user problem, decision trade-offs, verification/failure case and a primary source. The existing [MIT license](LICENSE) applies to the original files in this repository only.
+The tests check skill structure, topic coverage, references and distribution safety; they cannot prove an LLM's answer or a real product will be correct. Test your own app and its actual failure cases. Contributions should include a user problem, decision trade-offs, verification/failure case and a primary source. The existing [MIT license](LICENSE) applies to the original files in this repository only.

@@ -3,9 +3,9 @@ name: service-boundaries
 description: Choose modular monolith or independent services and safe API/message contracts. Use when splitting a growing application, integrating separate teams, changing REST/gRPC schemas or adding asynchronous communication.
 ---
 
-# Lesson 11 — Split by ownership, not by fashion
+# Split by ownership, not by fashion
 
-[Video lesson at 15:25](https://www.youtube.com/watch?v=v3yiCJl77U8&t=925s). Keep local transactions and simple deployment when one deployable can meet the requirements; separate services only for evidenced independent ownership, scaling or reliability needs.
+Keep local transactions and simple deployment when one deployable can meet the requirements; separate services only for evidenced independent ownership, scaling or reliability needs.
 
 1. Inspect module ownership, deployment cadence, cross-module transactions, shared tables and call graph. Identify one boundary where independent changes matter, not a per-table service map. Refactor coupling **inside the app** before making a network call.
 2. For a service extraction, specify data ownership (no unsupervised shared writes), auth between services, deadline/timeout, failure mode, idempotency, tracing and how a caller reconciles partial completion. Do not promise atomic transactions across independently owned services without an explicit coordination design.
