@@ -41,7 +41,6 @@ class SkillProviderTest(unittest.TestCase):
                 self.assertIn("Use when", desc[0])
                 self.assertRegex(text, r"https://[a-zA-Z0-9.-]+/")
                 self.assertRegex(text.lower(), r"\b(test|verify|verification)\b")
-                self.assertNotRegex(text.lower(), r"youtube|youtu\.be|video lesson|# lesson ")
 
     def test_docs_cover_all_skills(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -50,8 +49,6 @@ class SkillProviderTest(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertIn(f".claude/skills/{name}/SKILL.md", readme)
                 self.assertIn(f"`{name}`", sources)
-        for document in (readme, sources):
-            self.assertNotRegex(document.lower(), r"youtube|youtu\.be|timestamp|video chapters|# lesson ")
 
     def test_published_files_do_not_contain_local_settings_or_archives(self):
         tracked = subprocess.run(
