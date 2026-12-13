@@ -1,0 +1,10 @@
+{
+  "name": "system-design-skills",
+  "description": "Practical system-design workflows for building and operating real software products",
+  "version": "1.0.0",
+  "author": {
+    "name": "Maharsh"
+  },
+  "repository": "https://github.com/maharsh-tech/system-desgin-skill",
+  "license": "MIT"
+}

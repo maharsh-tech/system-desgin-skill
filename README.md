@@ -4,52 +4,65 @@
 
 ## Install
 
+### Claude Code plugin (all 12 skills)
+
+In Claude Code, run:
+
+```text
+/plugin marketplace add maharsh-tech/system-desgin-skill
+/plugin install system-design-skills@maharsh-system-design
+```
+
+The first command registers this repository's [marketplace](.claude-plugin/marketplace.json); the second installs the [plugin](.claude-plugin/plugin.json). Invoke a skill with `/system-design-skills:project-intake` or let Claude select one when relevant. For a one-session local test after cloning, run `claude --plugin-dir .` from this repository and use the same namespaced command. A plugin is distinct from the Claude Code editor/IDE extension; these skills work in Claude Code wherever it runs. [Plugin installation documentation](https://code.claude.com/docs/en/plugins/install.md).
+
+### Individual skills (Claude Code, Cursor, Copilot and other agents)
+
 | AI coding assistant | Project installation |
 | --- | --- |
-| Claude Code | For an existing project, copy the skill directories from this repo's `.claude/skills/` into your project's `.claude/skills/`. Cloning this repo inside another project does **not** install them there. |
-| Cursor | Copy the individual skill directories from `.claude/skills/` into your project's `.cursor/skills/` |
-| VS Code / GitHub Copilot | Copy the individual skill directories from `.claude/skills/` into your project's `.github/skills/` |
-| Other agents implementing [Agent Skills](https://agentskills.io/specification) | Copy each `SKILL.md` directory into that agent's documented project-skill location |
+| Claude Code | Copy the desired directories from this repo's `skills/` into your project's `.claude/skills/` |
+| Cursor | Copy the desired directories from `skills/` into your project's `.cursor/skills/` |
+| VS Code / GitHub Copilot | Copy the desired directories from `skills/` into your project's `.github/skills/` |
+| Other agents implementing [Agent Skills](https://agentskills.io/specification) | Copy each desired `skills/<name>/` directory into that agent's documented project-skill location |
 
-**Copy files rather than link to this repo:** skill files are independent; an installed skill must contain its own `SKILL.md`. Don't copy `.claude/settings*.json`, which are local and not part of the provider. To use an individual skill with Claude Code, install just its folder and type `/project-intake` (or ask a matching question); Cursor and VS Code can select the skill from its description. Restart or refresh skill discovery if your editor doesn't find a newly installed folder.
+Copy the **whole** skill directory containing `SKILL.md`; cloning this repository inside an existing project does not install its skills at the parent project root. Individual Claude Code skills run as `/project-intake`, without the plugin prefix. Do **not** also copy the same skills into your project's `.claude/skills/` if you install the plugin; that would load duplicates. Restart or refresh skill discovery if the editor doesn't find new skills. [Claude Code skill locations](https://code.claude.com/docs/en/skills.md#where-skills-live) · [VS Code Copilot skill locations](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_skill-locations) · [Cursor Agent Skills announcement](https://prod.cursor.com/changelog/2-4).
 
-Alternatively, if you use the [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md), preview first, then install the skills for your selected agents **from your project root**:
+Alternatively, from your project root, the third-party [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) can preview and install individual skills for multiple agents:
 
 ```sh
 npx skills add maharsh-tech/system-desgin-skill --list
 npx skills add maharsh-tech/system-desgin-skill --agent claude-code cursor --skill '*' --yes
 ```
 
-The CLI commands download and run a third-party installer; review a skill before installation and use the manual copy option if you prefer. In a local smoke test the CLI discovered all 12 skills, installed `project-intake` under `.agents/skills/` and linked it into `.claude/skills/`; it did **not** make an independent `.cursor/skills/` copy. The selected Cursor agent uses the shared skills directory in that CLI installation mode. Manual install locations are documented by [Claude Code](https://code.claude.com/docs/en/skills.md#where-skills-live) and [VS Code Copilot](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_skill-locations). For Cursor, see its [Agent Skills announcement](https://prod.cursor.com/changelog/2-4) and confirm the location against your editor version.
+Review any downloaded skills and third-party installers before running them. Do not use both this CLI and the plugin for the same skill set.
 
 ## Pick a skill
 
 | Skill | What it does |
 | --- | --- |
-| [`project-intake`](.claude/skills/project-intake/SKILL.md) | Inspect a project and ask only decisions that change its design |
-| [`system-basics`](.claude/skills/system-basics/SKILL.md) | Trace client → API → data and trust boundaries |
-| [`design-qualities`](.claude/skills/design-qualities/SKILL.md) | Make reliability, scalability, maintainability measurable |
-| [`failure-modes`](.claude/skills/failure-modes/SKILL.md) | Identify and test failures, retries and recovery |
-| [`safe-delivery`](.claude/skills/safe-delivery/SKILL.md) | Release gradually with compatible migrations and rollback |
-| [`scale-on-demand`](.claude/skills/scale-on-demand/SKILL.md) | Measure first, then choose capacity, cache, queue or partition |
-| [`data-model-choice`](.claude/skills/data-model-choice/SKILL.md) | Choose SQL/document modeling from invariants and queries |
-| [`transactions-concurrency`](.claude/skills/transactions-concurrency/SKILL.md) | Keep concurrent writes and side effects correct |
-| [`query-indexes`](.claude/skills/query-indexes/SKILL.md) | Measure and add only useful indexes |
-| [`storage-engines`](.claude/skills/storage-engines/SKILL.md) | Inspect WAL, LSM/B-tree behavior and durability |
-| [`specialized-data-stores`](.claude/skills/specialized-data-stores/SKILL.md) | Decide when search, time series or analytics needs a new store |
-| [`service-boundaries`](.claude/skills/service-boundaries/SKILL.md) | Keep a modular monolith or extract a service safely |
+| [`project-intake`](skills/project-intake/SKILL.md) | Inspect a project and ask only decisions that change its design |
+| [`system-basics`](skills/system-basics/SKILL.md) | Trace client → API → data and trust boundaries |
+| [`design-qualities`](skills/design-qualities/SKILL.md) | Make reliability, scalability, maintainability measurable |
+| [`failure-modes`](skills/failure-modes/SKILL.md) | Identify and test failures, retries and recovery |
+| [`safe-delivery`](skills/safe-delivery/SKILL.md) | Release gradually with compatible migrations and rollback |
+| [`scale-on-demand`](skills/scale-on-demand/SKILL.md) | Measure first, then choose capacity, cache, queue or partition |
+| [`data-model-choice`](skills/data-model-choice/SKILL.md) | Choose SQL/document modeling from invariants and queries |
+| [`transactions-concurrency`](skills/transactions-concurrency/SKILL.md) | Keep concurrent writes and side effects correct |
+| [`query-indexes`](skills/query-indexes/SKILL.md) | Measure and add only useful indexes |
+| [`storage-engines`](skills/storage-engines/SKILL.md) | Inspect WAL, LSM/B-tree behavior and durability |
+| [`specialized-data-stores`](skills/specialized-data-stores/SKILL.md) | Decide when search, time series or analytics needs a new store |
+| [`service-boundaries`](skills/service-boundaries/SKILL.md) | Keep a modular monolith or extract a service safely |
 
-**Example prompts** (the skill should inspect *your* repo, not hallucinate requirements):
+**Example prompts** for the plugin (omit the `system-design-skills:` prefix if you installed individual skills):
 
 ```text
-/project-intake I have a bootstrap project for a booking app. Ask only the questions
-that change its architecture, then build the smallest production-ready booking flow.
+/system-design-skills:project-intake I have a bootstrap project for a booking app.
+Ask only the questions that change its architecture, then build the smallest complete booking flow.
 
-/transactions-concurrency Two buyers may reserve the last seat. Inspect my schema
-and code, fix the race using my existing database, and add a concurrent test.
+/system-design-skills:transactions-concurrency Two buyers may reserve the last seat.
+Inspect my schema and code, fix the race using my existing database, and add a concurrent test.
 
-/scale-on-demand Playback metadata is slow under load. Measure the bottleneck
-before suggesting a cache, queue or additional servers.
+/system-design-skills:scale-on-demand Catalog queries are slow under load. Measure the
+bottleneck before suggesting a cache, queue or additional servers.
 ```
 
 Each skill is a focused workflow, not a bundled chatbot or an automated guarantee of production readiness. Read and adapt its recommendation to the codebase, execute the proposed checks, and review high-impact changes before deploying.

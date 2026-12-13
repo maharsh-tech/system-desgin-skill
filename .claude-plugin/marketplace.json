@@ -1,0 +1,14 @@
+{
+  "name": "maharsh-system-design",
+  "description": "A focused system-design skill set for real product work",
+  "owner": {
+    "name": "Maharsh"
+  },
+  "plugins": [
+    {
+      "name": "system-design-skills",
+      "source": "./",
+      "description": "Practical system-design workflows from intake through delivery, data and scaling"
+    }
+  ]
+}

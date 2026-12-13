@@ -1,12 +1,13 @@
 """Portable structural checks for the distributable Agent Skills."""
 
+import json
 import re
 import subprocess
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ROOT / ".claude" / "skills"
+SKILLS = ROOT / "skills"
 TOPICS = {
     "system-basics",
     "design-qualities",
@@ -59,8 +60,16 @@ class SkillProviderTest(unittest.TestCase):
         sources = (ROOT / "docs" / "source-map.md").read_text(encoding="utf-8")
         for name in TOPICS | {"project-intake"}:
             with self.subTest(name=name):
-                self.assertIn(f".claude/skills/{name}/SKILL.md", readme)
+                self.assertIn(f"skills/{name}/SKILL.md", readme)
                 self.assertIn(f"`{name}`", sources)
+
+    def test_plugin_and_marketplace_expose_the_same_skills(self):
+        manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        marketplace = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["name"], marketplace["plugins"][0]["name"])
+        self.assertEqual(marketplace["plugins"][0]["source"], "./")
+        self.assertEqual(len(marketplace["plugins"]), 1)
+        self.assertEqual(len(list(SKILLS.glob("*/SKILL.md"))), 12)
 
     def test_published_files_do_not_contain_local_settings_or_archives(self):
         tracked = subprocess.run(
