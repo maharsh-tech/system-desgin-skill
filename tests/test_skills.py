@@ -22,6 +22,18 @@ TOPICS = {
 }
 
 
+def distributable(path):
+    parts = [part.lower() for part in Path(path).parts]
+    name = parts[-1]
+    return not (
+        path.lower().startswith(".claude/settings")
+        or any(part == ".env" or part.startswith(".env.") for part in parts)
+        or name in {"credentials.json", "secrets.json"}
+        or name.endswith(("-credentials.json", "-secrets.json"))
+        or Path(name).suffix in {".exe", ".pdf", ".zip", ".pem", ".key", ".p12", ".pfx"}
+    )
+
+
 class SkillProviderTest(unittest.TestCase):
     def test_exact_topics_and_portable_metadata(self):
         self.assertEqual(
@@ -57,9 +69,17 @@ class SkillProviderTest(unittest.TestCase):
         ).stdout.decode("utf-8").split("\0")
         for path in filter(None, tracked):
             with self.subTest(path=path):
-                self.assertFalse(path.startswith(".claude/settings"))
-                self.assertNotIn(Path(path).suffix.lower(), {".exe", ".pdf", ".zip", ".env"})
+                self.assertTrue(distributable(path))
         self.assertEqual(len(list(SKILLS.glob("*/SKILL.md"))), 12)
+
+    def test_common_secrets_are_not_distributable(self):
+        for path in (
+            ".env", "config/.env.production", ".claude/settings.local.json",
+            "config/credentials.json", "nested/payment-credentials.json",
+            "private/secrets.json", "private/signing.key", "docs/copy.pdf",
+        ):
+            with self.subTest(path=path):
+                self.assertFalse(distributable(path))
 
 
 if __name__ == "__main__":

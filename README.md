@@ -6,7 +6,7 @@
 
 | AI coding assistant | Project installation |
 | --- | --- |
-| Claude Code | Clone this repo into your project (skills are in `.claude/skills/`), **or** copy the individual directories from this repo's `.claude/skills/` into your project's `.claude/skills/` |
+| Claude Code | For an existing project, copy the skill directories from this repo's `.claude/skills/` into your project's `.claude/skills/`. Cloning this repo inside another project does **not** install them there. |
 | Cursor | Copy the individual skill directories from `.claude/skills/` into your project's `.cursor/skills/` |
 | VS Code / GitHub Copilot | Copy the individual skill directories from `.claude/skills/` into your project's `.github/skills/` |
 | Other agents implementing [Agent Skills](https://agentskills.io/specification) | Copy each `SKILL.md` directory into that agent's documented project-skill location |
@@ -62,4 +62,4 @@ The [reading guide](docs/source-map.md) maps each skill to primary engineering d
 python -I -m unittest discover -s tests -v
 ```
 
-The tests check skill structure, topic coverage, references and distribution safety; they cannot prove an LLM's answer or a real product will be correct. Test your own app and its actual failure cases. Contributions should include a user problem, decision trade-offs, verification/failure case and a primary source. The existing [MIT license](LICENSE) applies to the original files in this repository only.
+The tests check skill structure, topic coverage, references and common accidentally included files. These checks are not a secret scanner: review staged changes before publishing. They cannot prove an LLM's answer or a real product will be correct. Test your own app and its actual failure cases. Contributions should include a user problem, decision trade-offs, verification/failure case and a primary source. The existing [MIT license](LICENSE) applies to the original files in this repository only.

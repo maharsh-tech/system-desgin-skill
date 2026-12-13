@@ -1,7 +1,20 @@
-# Local Claude settings and downloaded material are not part of the skill provider.
+# Local configuration, credentials and downloaded material are not distributable.
 .claude/settings.json
 .claude/settings.local.json
-.claude/skills/*.zip
-.claude/skills/*.exe
+.env
+.env.*
+**/.env
+**/.env.*
+**/credentials.json
+**/secrets.json
+**/*-credentials.json
+**/*-secrets.json
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+*.zip
+*.exe
+*.pdf
 __pycache__/
 *.pyc
