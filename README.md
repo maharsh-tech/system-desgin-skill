@@ -20,7 +20,7 @@ npx skills add maharsh-tech/system-desgin-skill --list
 npx skills add maharsh-tech/system-desgin-skill --agent claude-code cursor --skill '*' --yes
 ```
 
-The CLI commands download and run a third-party installer; review a skill before installation and use the manual copy option if you prefer. Manual install locations are documented by [Claude Code](https://code.claude.com/docs/en/skills.md#where-skills-live) and [VS Code Copilot](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_skill-locations). For Cursor, see its [Agent Skills announcement](https://prod.cursor.com/changelog/2-4) and confirm the location against your editor version.
+The CLI commands download and run a third-party installer; review a skill before installation and use the manual copy option if you prefer. In a local smoke test the CLI discovered all 12 skills, installed `project-intake` under `.agents/skills/` and linked it into `.claude/skills/`; it did **not** make an independent `.cursor/skills/` copy. The selected Cursor agent uses the shared skills directory in that CLI installation mode. Manual install locations are documented by [Claude Code](https://code.claude.com/docs/en/skills.md#where-skills-live) and [VS Code Copilot](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_skill-locations). For Cursor, see its [Agent Skills announcement](https://prod.cursor.com/changelog/2-4) and confirm the location against your editor version.
 
 ## Pick a skill
 
